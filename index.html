@@ -1,108 +1,92 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="zh-Hant">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2299.6">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>翻頁時鐘</title>
+<link rel="manifest" href="manifest.json">
+<style>
+body {
+  margin:0;
+  background:#000;
+  color:#fff;
+  font-family:Helvetica;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+#date {
+  font-size:70px;
+  margin-bottom:10px;
+}
+#weekday {
+  font-size:40px;
+  margin-bottom:50px;
+  color:#bbb;
+}
+.clock {
+  display:flex;
+  align-items:center;
+}
+.flip {
+  background:#111;
+  border-radius:14px;
+  padding:35px 40px;
+  margin:8px;
+  font-size:150px;
+  font-weight:bold;
+  box-shadow:0 12px 30px rgba(0,0,0,0.8);
+  min-width:150px;
+  text-align:center;
+}
+.colon {
+  font-size:120px;
+  margin:0 5px;
+}
+#slider {
+  position:fixed;
+  bottom:25px;
+  width:60%;
+}
+</style>
 </head>
 <body>
-<p class="p1">&lt;!DOCTYPE html&gt;</p>
-<p class="p1">&lt;html lang="zh-Hant"&gt;</p>
-<p class="p1">&lt;head&gt;</p>
-<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
-<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
-<p class="p1">&lt;title&gt;翻頁時鐘&lt;/title&gt;</p>
-<p class="p1">&lt;link rel="manifest" href="manifest.json"&gt;</p>
-<p class="p1">&lt;style&gt;</p>
-<p class="p1">body {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>margin:0;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>background:#000;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>color:#fff;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>font-family:Helvetica;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>display:flex;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>flex-direction:column;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>justify-content:center;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>align-items:center;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>height:100vh;</p>
-<p class="p1">}</p>
-<p class="p1">#date {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>font-size:70px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>margin-bottom:10px;</p>
-<p class="p1">}</p>
-<p class="p1">#weekday {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>font-size:40px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>margin-bottom:50px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>color:#bbb;</p>
-<p class="p1">}</p>
-<p class="p1">.clock {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>display:flex;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>align-items:center;</p>
-<p class="p1">}</p>
-<p class="p1">.flip {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>background:#111;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>border-radius:14px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>padding:35px 40px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>margin:8px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>font-size:150px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>font-weight:bold;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>box-shadow:0 12px 30px rgba(0,0,0,0.8);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>min-width:150px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>text-align:center;</p>
-<p class="p1">}</p>
-<p class="p1">.colon {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>font-size:120px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>margin:0 5px;</p>
-<p class="p1">}</p>
-<p class="p1">#slider {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>position:fixed;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>bottom:25px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>width:60%;</p>
-<p class="p1">}</p>
-<p class="p1">&lt;/style&gt;</p>
-<p class="p1">&lt;/head&gt;</p>
-<p class="p1">&lt;body&gt;</p>
-<p class="p1">&lt;div id="date"&gt;&lt;/div&gt;</p>
-<p class="p1">&lt;div id="weekday"&gt;&lt;/div&gt;</p>
-<p class="p1">&lt;div class="clock"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="flip" id="h"&gt;00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="colon"&gt;:&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="flip" id="m"&gt;00&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="colon"&gt;:&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="flip" id="s"&gt;00&lt;/div&gt;</p>
-<p class="p1">&lt;/div&gt;</p>
-<p class="p1">&lt;input type="range" min="40" max="130" value="70" id="slider"&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;script&gt;</p>
-<p class="p1">var week=["星期日","星期一","星期二","星期三","星期四","星期五","星期六"];</p>
-<p class="p1">function update() {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var now=new Date();</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var y=now.getFullYear();</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var mo=now.getMonth()+1;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var d=now.getDate();</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var w=week[now.getDay()];</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var h=("0"+now.getHours()).slice(-2);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var m=("0"+now.getMinutes()).slice(-2);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>var s=("0"+now.getSeconds()).slice(-2);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("date").innerHTML=y+"年"+mo+"月"+d+"日";</p>
-<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("weekday").innerHTML=w;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("h").innerHTML=h;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("m").innerHTML=m;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("s").innerHTML=s;</p>
-<p class="p1">}</p>
-<p class="p1">setInterval(update,1000);</p>
-<p class="p1">update();</p>
-<p class="p2"><br></p>
-<p class="p1">document.getElementById("slider").oninput=function(){</p>
-<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById("date").style.fontSize=this.value+"px";</p>
-<p class="p1">}</p>
-<p class="p1">&lt;/script&gt;</p>
-<p class="p1">&lt;/body&gt;</p>
-<p class="p1">&lt;/html&gt;</p>
+<div id="date"></div>
+<div id="weekday"></div>
+<div class="clock">
+  <div class="flip" id="h">00</div>
+  <div class="colon">:</div>
+  <div class="flip" id="m">00</div>
+  <div class="colon">:</div>
+  <div class="flip" id="s">00</div>
+</div>
+<input type="range" min="40" max="130" value="70" id="slider">
+
+<script>
+var week=["星期日","星期一","星期二","星期三","星期四","星期五","星期六"];
+function update() {
+  var now=new Date();
+  var y=now.getFullYear();
+  var mo=now.getMonth()+1;
+  var d=now.getDate();
+  var w=week[now.getDay()];
+  var h=("0"+now.getHours()).slice(-2);
+  var m=("0"+now.getMinutes()).slice(-2);
+  var s=("0"+now.getSeconds()).slice(-2);
+  document.getElementById("date").innerHTML=y+"年"+mo+"月"+d+"日";
+  document.getElementById("weekday").innerHTML=w;
+  document.getElementById("h").innerHTML=h;
+  document.getElementById("m").innerHTML=m;
+  document.getElementById("s").innerHTML=s;
+}
+setInterval(update,1000);
+update();
+
+document.getElementById("slider").oninput=function(){
+  document.getElementById("date").style.fontSize=this.value+"px";
+}
+</script>
 </body>
 </html>
